@@ -862,3 +862,113 @@ table th,
   }
 }
 /* #endregion BLOG NEWS LAYOUT */
+
+/* #region EVENTS LAYOUT */
+.events_row_wrapper {
+  .events_looper_wrapper {
+    .post_card_item_wrapper {
+      .et_pb_heading_container > * {
+        color: var(--chr-text-gray-200);
+        font-size: clamp(1.25rem, 1.0625rem + 1vw, 1.625rem);
+        line-height: 1.2em;
+        font-weight: 600;
+      }
+
+      .post_excerpt .et_pb_text_inner > * {
+        font-size: 13px;
+        font-weight: 300;
+        color: var(--chr-text-gray-300);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .et_pb_image_wrap img {
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      > div {
+        &:last-child {
+          gap: 0.3rem;
+        }
+      }
+
+      /* media queries */
+      @media (min-width: 1024px) {
+        flex-direction: row;
+
+        > div {
+          &:first-child {
+            min-width: 30%;
+            max-width: 300px;
+
+            .et_pb_image_wrap {
+              overflow: hidden;
+              img {
+                transition: transform 0.4s;
+              }
+            }
+          }
+        }
+
+        &:hover {
+          .et_pb_heading_container > * {
+            color: var(--brand-color);
+          }
+          .et_pb_image_wrap img {
+            transform: scale(1.1);
+          }
+        }
+      }
+    }
+  }
+}
+
+.ne_featured_row {
+  .et_pb_image_wrap img {
+    border-radius: 20px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.posts_card_row {
+  .ne_post_item_wrapper {
+    flex-direction: row;
+    border-block-start: 1px solid var(--chr-text-gray-600);
+    padding-block: 2.5rem;
+
+    > div {
+      &:first-child {
+        min-width: 20%;
+        max-width: 20%;
+
+        .pub_date_number .et_pb_text_inner > * {
+          font-family: var(--ff-primary);
+          font-size: 2.5rem;
+          font-weight: 700;
+        }
+      }
+
+      &:last-child {
+        min-width: 20%;
+        max-width: 20%;
+
+        .et_pb_image_wrap img {
+          border-radius: 10px;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &:last-child {
+      border-block-end: 1px solid var(--chr-text-gray-600);
+    }
+  }
+}
+
+/* #endregion EVENTS LAYOUT */
