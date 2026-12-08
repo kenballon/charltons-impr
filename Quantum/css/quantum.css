@@ -1013,4 +1013,41 @@ table th,
   }
 }
 
+.wp-block-accordion-item:has(.cust_accordion) {
+  background-color: var(--chr-text-gray-100);
+  .cust_accordion {
+    padding: 0.5rem 1rem;
+  }
+  .wp-block-accordion-panel {
+    padding: 1.5rem;
+    background-color: var(--chr-text-gray-900);
+  }
+}
+
 /* #endregion EVENTS LAYOUT */
+
+/* #region WEBINAR LAYOUT */
+.webinar_row_wrapper {
+  > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+
+    .webinar_post_looper {
+      .webinar_post_card_item {
+        .webinar_heading {
+          width: 100%;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          .et_pb_heading_container > * {
+            text-align: center;
+            font-size: clamp(1.125rem, 1.0194rem + 0.4444vw, 1.375rem);
+          }
+        }
+      }
+    }
+  }
+}
+/* #endregion WEBINAR LAYOUT */
