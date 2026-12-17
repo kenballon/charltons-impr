@@ -664,7 +664,7 @@ table th,
         gap: 0;
         flex-direction: row;
 
-        &:not(:last-child) {
+        &:has(~ .et_pb_link:not(.d-none)[href]) {
           &::after {
             padding-inline: 1rem;
             content: "|";
@@ -1073,3 +1073,36 @@ table th,
   }
 }
 /* #endregion WEBINAR LAYOUT */
+
+/* #region QUANTUM UPDATES LAYOUT */
+.qu_post_card_looper {
+  background-color: var(--chr-text-gray-50);
+  row-gap: 0.25rem;
+
+  .et_pb_image .et_pb_image_wrap img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qu_card_item {
+    padding: 1rem;
+    flex: 1;
+
+    .et_pb_heading_container > * {
+      font-size: clamp(1.125rem, 1.0194rem + 0.4444vw, 1.375rem);
+      padding: 0;
+      line-height: 1.2em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .et_pb_button_module_wrapper {
+      margin-top: auto !important;
+    }
+  }
+}
+
+/* #endregion QUANTUM UPDATES LAYOUT */
